@@ -5,26 +5,22 @@ const fetchStatusSlice= createSlice({
 
     name :"fetchStatus",
     initialState:{
-        fetchDone:'false',
-        currentlyFetching:'false',
+        fetchDone:false,
+        currentlyFetching:false,
     },
     reducers:{
-        markDOne:(state )=>{
-            return state.fetchDone=true;
-        }
-    ,
-
-     
-        markFetchingStarted:(state )=>{
-            return state.currentlyFetching=true;
+        markDone:(state)=>{
+            state.fetchDone = true;
         },
-
-         markFetchingFinished:(state )=>{
-            return state.currentlyFetching=false;
+        markFetchingStarted:(state)=>{
+            state.currentlyFetching = true;
+        },
+        markFetchingFinished:(state)=>{
+            state.currentlyFetching = false;
         }
     }
 
-
 });
 
-export default fetchStatusSlice
+export const fetchStatusActions = fetchStatusSlice.actions;
+export default fetchStatusSlice;

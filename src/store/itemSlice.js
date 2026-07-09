@@ -1,17 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { DEFAULT_ITEMS } from "../data/items";
+
 
 const itemSlice= createSlice({
 
     name :"items",
-    initialState:DEFAULT_ITEMS,
+    initialState:[],
     reducers:{
-        addInitialItems:(store )=>{
-            return store;
+        addInitialItems:(store,action )=>{
+            return action.payload;
         }
     }
 
 });
-export const itemsAction=itemSlice.actions;
+export const itemsActions = itemSlice.actions;
 
 export default itemSlice;
